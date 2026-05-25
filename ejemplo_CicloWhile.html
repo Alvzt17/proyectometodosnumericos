@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto Fijo Mejorado</title>
+</head>
+
+<body>
+    <div id="pantalla">
+       C:\Users\Alvaro>...Esperando orden<br><br>
+        <button onclick="puntoFijo()">Calcular</button>
+    </div>
+
+    <script>
+        function puntoFijo() {
+
+            let x = 1; // valor inicial diferente
+            let tolerancia = 0.0001;
+            let maxIter = 10;
+
+            let salida = "Proceso iniciado...<br><br>";
+
+            // Nueva función: g(x) = (x + 3/x) / 2  (aprox de raíz)
+            function g(x) {
+                return (x + 3 / x) / 2;
+            }
+
+            let exito = false;
+
+            for (let i = 1; i <= maxIter; i++) {
+
+                let nuevo = g(x);
+
+                salida += "Paso " + i + ": x = " + nuevo.toFixed(5) + "<br>";
+
+                if (Math.abs(nuevo - x) < tolerancia) {
+                    salida += "<br>✅ Se encontró el punto fijo<br>";
+                    salida += "Valor final: " + nuevo.toFixed(5);
+                    exito = true;
+                    break;
+                }
+
+                x = nuevo;
+            }
+
+            if (!exito) {
+                salida += "<br>❌ No se logró converger en " + maxIter + " intentos";
+            }
+
+            document.getElementById("pantalla").innerHTML = salida;
+        }
+    </script>
+
+</body>
+
+</html>

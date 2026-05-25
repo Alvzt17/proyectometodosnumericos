@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método del Punto Fijo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .result { padding: 10px; margin-top: 20px; border: 1px solid #ccc; background: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <h1>Método del Punto Fijo</h1>
+    <div class="result" id="output"></div>
+
+    <script>
+        function puntoFijo(g, x0, maxIteraciones, tolerancia) {
+            let x = x0;
+            let convergencia = false;
+
+            for (let i = 0; i < maxIteraciones; i++) {
+                let xNuevo = g(x);
+
+                if (Math.abs(xNuevo - x) < tolerancia) {
+                    return { resultado: xNuevo, iteraciones: i + 1, convergencia: true };
+                }
+
+                x = xNuevo;
+            }
+
+            return { resultado: x, iteraciones: maxIteraciones, convergencia: false };
+        }
+
+        const g = x => Math.cos(x);
+        const x0 = 0.5;
+        const maxIteraciones = 100;
+        const tolerancia = 1e-10;
+
+        const resultado = puntoFijo(g, x0, maxIteraciones, tolerancia);
+
+        let output = `<p><strong>g(x) = cos(x)</strong></p>`;
+        output += `<p>Punto fijo aproximado: ${resultado.resultado.toFixed(10)}</p>`;
+        output += `<p>Iteraciones: ${resultado.iteraciones}</p>`;
+        output += `<p>Convergió: ${resultado.convergencia ? "Sí" : "No"}</p>`;
+
+        document.getElementById("output").innerHTML = output;
+    </script>
+</body>
+</html>
